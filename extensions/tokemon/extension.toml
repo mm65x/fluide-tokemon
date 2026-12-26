@@ -1,0 +1,40 @@
+after = [ "side-panel", "arrange", "usage-left" ]
+slots = [ "pages", "side-panel.tabs" ]
+renderer = [ "../../renderer/tokemon.js" ]
+styles = [ "../../renderer/tokemon.css" ]
+unloads = true
+
+[[pages]]
+id = "tokemon"
+label = "Token usage"
+icon = "gauge"
+
+[[keys]]
+id = "tokemon.open"
+keys = "⌘⌥T"
+title = "Token usage (side panel)"
+group = "Panels"
+
+[bridge]
+name = "piTokemon"
+invoke = { snapshot = "tokemon-snapshot", health = "tokemon-health" }
+
+[bridge.schemas."$defs".errorState]
+type = "object"
+required = [ "ok", "code", "message" ]
+properties = { ok = { const = false }, code = { type = "string" }, message = { type = "string" }, hint = { type = "string" }, binary = { type = "string" } }
+
+[bridge.schemas.snapshot]
+args = [ { type = [ "object", "null" ], properties = { scope = { enum = [ "today", "week", "month", "all" ] }, force = { type = "boolean" }, providers = { type = "array", items = { type = "string" } } } } ]
+minArgs = 0
+[bridge.schemas.snapshot.returns]
+type = "object"
+required = [ "ok" ]
+properties = { ok = { type = "boolean" }, code = { type = "string" }, message = { type = "string" }, hint = { type = "string" }, binary = { type = "string" }, generatedAt = { type = "string" }, version = { type = "string" }, timezone = { type = "string" }, scope = { type = "string" }, stale = { type = "boolean" }, staleReason = { type = "string" }, source = { type = "object" }, cards = { type = "array" }, activeScope = { type = "object" }, tokenMix = { type = "object" }, clients = { type = "array" }, apiProviders = { type = "array" }, discoveredProviders = { type = "array" }, burnRate = { type = [ "object", "null" ] }, cacheWarmth = { type = [ "object", "null" ] }, coverage = { type = "object" }, budgets = { type = "array" }, velocity = { type = "object" }, topSessions = { type = "array" }, heatmap = { type = "array" }, rhythm = { type = "object" }, sessionShape = { type = "object" }, streak = { type = "object" }, dailyRows = { type = "array" }, modelRows = { type = "array" }, sessionRows = { type = "array" }, insightHint = { type = "string" }, projectedScopeCost = { type = [ "number", "null" ] }, warnings = { type = "array", items = { type = "string" } } }
+
+[bridge.schemas.health]
+args = []
+[bridge.schemas.health.returns]
+type = "object"
+required = [ "ok", "binaryFound" ]
+properties = { ok = { type = "boolean" }, binaryFound = { type = "boolean" }, binaryPath = { type = "string" }, version = { type = "string" }, cacheDbFound = { type = "boolean" }, cacheDbPath = { type = "string" }, error = { type = "string" } }

@@ -1,0 +1,21 @@
+id = "tokemon"
+stage = "prototype"
+title = "Token usage"
+pitch = "Live token usage, cost, cache efficiency, burn rate, and customizable tiled dashboard across your coding agents, in the side panel or its own page."
+icon = "gauge"
+no-tour = "It opens directly to the Token usage dashboard, where tiles can be rearranged, resized, hidden, or restored from the Tiles menu."
+settings = "./settings.schema.json"
+
+[engines]
+fluide-specification = "0.6.0"
+
+[needs]
+tokemon_summary = "nothing"
+tokemon_sessions = "nothing"
+
+[[system-deps]]
+bin = "tokemon"
+name = "tokemon"
+for = "reads local coding-agent token logs, pricing, budgets, cache warmth, and live burn rate"
+optional = true
+url = "https://github.com/mm65x/tokemon"

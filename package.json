@@ -1,0 +1,38 @@
+{
+  "name": "fluide-tokemon",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Live multi-provider token usage, cost, cache economics, burn rate, and bento dashboard side panel powered by tokemon",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mm65x/fluide-tokemon.git"
+  },
+  "homepage": "https://github.com/mm65x/fluide-tokemon#readme",
+  "engines": {
+    "fluide-specification": "0.6.0"
+  },
+  "keywords": [
+    "pi-package",
+    "fluide"
+  ],
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*",
+    "typebox": "*"
+  },
+  "pi": {
+    "extensions": [
+      "./pi-extensions/tokemon.ts"
+    ],
+    "skills": [
+      "./skills"
+    ]
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "devDependencies": {
+    "jsdom": "^27.1.0"
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "defaultScope": {
+      "type": "string",
+      "enum": ["today", "week", "month", "all"],
+      "default": "today",
+      "title": "Default scope",
+      "description": "Time window selected when Token usage opens."
+    },
+    "metricMode": {
+      "type": "string",
+      "enum": ["cost", "tokens"],
+      "default": "cost",
+      "title": "Primary metric",
+      "description": "Show USD cost first or token counts first across cards, charts, and tables."
+    },
+    "showCompare": {
+      "type": "boolean",
+      "default": true,
+      "title": "Show period deltas",
+      "description": "Display change against the previous period on scope cards and the inspector."
+    },
+    "showCacheWarmth": {
+      "type": "boolean",
+      "default": true,
+      "title": "Show cache warmth and burn strip",
+      "description": "Show live 60-minute burn rate, active pace, priced coverage, and warm cache TTL countdown."
+    },
+    "timezone": {
+      "type": "string",
+      "enum": ["local", "utc"],
+      "default": "local",
+      "title": "Timezone",
+      "description": "Bucket hourly velocity, daily totals, and the 24x7 activity matrix in local time or UTC."
+    },
+    "refreshSeconds": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 3600,
+      "default": 60,
+      "title": "Auto-refresh interval (seconds)",
+      "description": "How often to refresh while Token usage is visible. Set 0 to refresh only when you press Refresh."
+    },
+    "dailyBudgetUsd": {
+      "type": "number",
+      "minimum": 0,
+      "default": 0,
+      "title": "Daily budget override (USD)",
+      "description": "Used when tokemon has no [budget] configured. Leave 0 to hide the daily budget gauge."
+    },
+    "weeklyBudgetUsd": {
+      "type": "number",
+      "minimum": 0,
+      "default": 0,
+      "title": "Weekly budget override (USD)",
+      "description": "Used when tokemon has no [budget] configured. Leave 0 to hide the weekly budget gauge."
+    },
+    "monthlyBudgetUsd": {
+      "type": "number",
+      "minimum": 0,
+      "default": 0,
+      "title": "Monthly budget override (USD)",
+      "description": "Used when tokemon has no [budget] configured. Leave 0 to hide the monthly budget gauge."
+    },
+    "tokemonPath": {
+      "type": "string",
+      "default": "",
+      "examples": ["/Users/you/.cargo/bin/tokemon"],
+      "title": "tokemon executable path",
+      "description": "Optional full path to the tokemon binary. Leave empty to search PATH and ~/.cargo/bin."
+    },
+    "workdaysOnly": {
+      "type": "boolean",
+      "default": false,
+      "title": "Workday pace forecast",
+      "description": "Project weekly and monthly spend across weekdays only."
+    }
+  },
+  "additionalProperties": false
+}
